@@ -2,7 +2,7 @@
 
 Uso:  python polish.py
 
-- Comillas tipográficas (« » “ ”) -> comillas rectas.
+- Comillas tipográficas (« » “ ”) -> comillas rectas; comillas escapadas (\") -> simples (').
 - Encabezados de lugar "Lugar|Momento" del narrador: una sola traducción por encabezado.
 - Menús que el modelo dejó vacíos: se restauran (los de solo espacios quedan como en el original).
 - Correcciones a mano de las pocas líneas que salieron mal (MANUAL).
@@ -76,6 +76,16 @@ MANUAL = {
 
 TIPOGRAFICAS = str.maketrans({"«": '"', "»": '"', "“": '"', "”": '"', "„": '"'})
 
+# Letras cirílicas que el modelo coló en palabras latinas ("rizianа", "Ellа"): se ven iguales pero
+# rompen búsquedas y palabras clave del códex.
+CIRILICAS = str.maketrans("аеорсхуіАЕОРСХТМНКВ", "aeopcxyiAEOPCXTMHKB") | {ord("т"): "t"}
+import re as _re
+_MIXTA = _re.compile(r"\w*[a-zA-Záéíóúñ]\w*[Ѐ-ӿ]\w*|\w*[Ѐ-ӿ]\w*[a-zA-Záéíóúñ]\w*")
+
+
+def latinizar(s):
+    return _MIXTA.sub(lambda m: m.group(0).translate(CIRILICAS), s) if s else s
+
 
 def main():
     corpus = json.load(open(P("corpus.json"), encoding="utf-8"))
@@ -116,7 +126,8 @@ def main():
                 t["menu"] = m
                 cambios["menu en blanco"] += 1
         for f in ("menu", "text"):
-            v = t[f].translate(TIPOGRAFICAS)
+            # El modelo escapó las comillas internas (\"...\"); el inglés usa comillas simples para citas internas.
+            v = latinizar(t[f].replace('\\"', "'").translate(TIPOGRAFICAS))
             if v != t[f]:
                 t[f] = v
                 cambios["comillas"] += 1
@@ -124,7 +135,7 @@ def main():
             t.update(MANUAL[k])
             cambios["manual"] += 1
     for k, v in T.items():
-        nv = v.translate(TIPOGRAFICAS)
+        nv = latinizar(v.translate(TIPOGRAFICAS))
         if nv != v:
             T[k] = nv
             cambios["comillas (textos)"] += 1

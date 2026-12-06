@@ -21,6 +21,30 @@ from internal_keys import NO_TRADUCIR  # noqa: E402
 
 # Textos que arma el código (literales de global-metadata.dat) o etiquetas fijas de la interfaz
 UI = {
+    # Ficha de país, mapa y avisos (textos del código; reportados en v1.0.1)
+    "Leader:": "Líder:",
+    "Government:": "Gobierno:",
+    "Capital:": "Capital:",
+    "Official Language(s):": "Idioma(s) oficial(es):",
+    "GDP World Rank:": "Puesto mundial en PIB:",
+    "Open Country Information": "Ver información del país",
+    "Open Event Information": "Ver información del evento",
+    "Situations Updated": "Situaciones actualizadas",
+    "Policies Updated": "Políticas actualizadas",
+    "Stat Decreased": "Estadística en baja",
+    "Stat Increased": "Estadística en alza",
+    "National Map": "Mapa nacional",
+    "Regional Map": "Mapa regional",
+    "Last 5 Changes": "Últimos 5 cambios",
+    "Last 10 Changes": "Últimos 10 cambios",
+    "Last 15 Changes": "Últimos 15 cambios",
+    "All Time": "Todo",
+    "In Memory Of": "En memoria de",
+    "LAUNCHING": "INICIANDO",
+    "Turn Save": "Guardado de turno",
+    "Autosave": "Autoguardado",
+    "Volunteer": "Voluntario",
+    "Suzerain Stories: The Neutral Lens OUT NOW!": "¡Suzerain Stories: The Neutral Lens ya disponible!",
     "OPTIONS": "OPCIONES",
     "Options": "Opciones",
     "Windowed": "Ventana",
@@ -79,6 +103,8 @@ UI = {
     "YOU:": "TÚ:",
     "Currently Active:": "Activo actualmente:",  # en bundles de UI, el extractor no lo levantó
     "Currently Active": "Activo actualmente",
+    "Sign": "Firmar",  # botón de las leyes (junto a Veto)
+    "SIGN": "FIRMAR",
     "Your Turn": "Tu turno",
     "Week": "Semana",
     "Your Country Calls!": "¡Tu país te llama!",
@@ -114,6 +140,10 @@ UI = {
 
 # Textos con datos variables (expresiones regulares de XUnity)
 REGEX = [
+    (r"^([0-9]+) selected$", "$1 seleccionados"),
+    (r"^([0-9]+/[0-9]+) Assigned$", "$1 asignados"),
+    (r"^File Name: (.+)$", "Nombre del archivo: $1"),
+    (r"^Version: (.+)$", "Versión: $1"),
     (r"^Campaign: (.+)$", "Campaña: $1"),
     (r"^Current Story: (.+?)\s*Date: (.+)$", "Historia actual: $1\\nFecha: $2"),
     (r"^In Story Selection\s*Date: (.+)$", "En la selección de historia\\nFecha: $1"),
@@ -128,6 +158,26 @@ REGEX = [
     (r"^([0-9.,]+) Billion SR$", "$1 mil millones SR"),
     (r"^([0-9.,]+) Million SR$", "$1 millones SR"),
 ]
+
+MESES = {"Jan": "ene.", "Feb": "feb.", "Mar": "mar.", "Apr": "abr.", "May": "may.", "Jun": "jun.", "Jul": "jul.",
+         "Aug": "ago.", "Sep": "sept.", "Oct": "oct.", "Nov": "nov.", "Dec": "dic."}
+
+
+def regex_fechas():
+    """Fechas que arma el código ("Dec 6, 2026, 1:04 PM") en guardados, menú principal y perfil."""
+    r = []
+    for en, es in MESES.items():
+        f = rf"{en} ([0-9]+), ([0-9]+), ([0-9:]+) (AM|PM)"
+        d = lambda a, b, c: f"${a} {es} ${b}, ${c}"
+        r += [(rf"^Current Story: (.+?)\s*Date: {f}$", "Historia actual: $1\\nFecha: " + d(2, 3, 4) + " $5"),
+              (rf"^In Story Selection\s*Date: {f}$", "En la selección de historia\\nFecha: " + d(1, 2, 3) + " $4"),
+              (rf"^Date: {f}$", "Fecha: " + d(1, 2, 3) + " $4"),
+              (rf"^Last Login: {f}$", "Último inicio de sesión: " + d(1, 2, 3) + " $4"),
+              (rf"^Turn ([0-9]+) - {f}$", "Turno $1 - " + d(2, 3, 4) + " $5"),
+              (rf"^(.+) - {f}$", "$1 - " + d(2, 3, 4) + " $5"),
+              (rf"^{f}$", d(1, 2, 3) + " $4")]
+    return r
+
 
 CONFIG = """[Service]
 Endpoint=
@@ -200,7 +250,10 @@ def main():
         fh.write("// Suzerain en español: textos que se traducen en pantalla (no en los datos del juego)\n")
         for en, es in pares.items():
             fh.write(f"{esc(en)}={esc(es)}\n")
-        for a, b in REGEX:
+        # porcentajes de etnias y religiones ("Sordish: 43.8%"): el nombre es un valor interno
+        for en, es in list(pares.items())[:datos]:
+            fh.write(f'r:"^{re.escape(en)}: ([0-9.,]+%)$"={esc(es)}: $1\n')
+        for a, b in regex_fechas() + REGEX:
             fh.write(f'r:"{a}"={b}\n')
     print(f"bepinex: {datos} valores internos + {len(pares) - datos - menus} textos de interfaz + {menus} menús + "
           f"{len(REGEX)} regex")

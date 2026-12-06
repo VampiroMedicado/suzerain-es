@@ -20,7 +20,7 @@ namespace SuzerainEspanol
     [BepInPlugin("ar.fans.suzerain.espanol", "Suzerain en español", Version)]
     public class Plugin : BasePlugin
     {
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
         internal static ManualLogSource L;
         internal static Translator Tr;
 
@@ -112,5 +112,19 @@ namespace SuzerainEspanol
 
         [HarmonyPrefix, HarmonyPatch(typeof(VeinsDatabaseManager), nameof(VeinsDatabaseManager.DropConsumedJson))]
         static void DropConsumedJsonAntes() => Asegurar("DropConsumedJson");
+
+        // El hablante "Player" del guion se muestra como «YOU:». El código arma ese texto con el literal "You"
+        // y lo dibuja por un camino que XUnity no intercepta, así que se traduce acá.
+        static readonly System.Text.RegularExpressions.Regex Etiquetas = new("<[^>]*>");
+        static readonly System.Text.RegularExpressions.Regex PalabraYou = new(@"\b(?:You|YOU)\b");
+
+        [HarmonyPostfix, HarmonyPatch(typeof(TemplateConversationText), nameof(TemplateConversationText.GetFormattedSpeakerName))]
+        static void NombreHablante(ref string __result)
+        {
+            if (string.IsNullOrEmpty(__result)) return;
+            var visible = Etiquetas.Replace(__result, "").Trim().TrimEnd(':').Trim();
+            if (visible != "You" && visible != "YOU") return;
+            __result = PalabraYou.Replace(__result, m => m.Value == "YOU" ? "TÚ" : "Tú");
+        }
     }
 }

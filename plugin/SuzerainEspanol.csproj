@@ -33,5 +33,6 @@
     <Reference Include="$(Juego)\BepInEx\core\0Harmony.dll" Private="false" />
     <Reference Include="$(Juego)\BepInEx\interop\Il2Cppmscorlib.dll" Private="false" />
     <Reference Include="$(Juego)\BepInEx\interop\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Juego)\BepInEx\interop\UnityEngine.CoreModule.dll" Private="false" />
   </ItemGroup>
 </Project>
