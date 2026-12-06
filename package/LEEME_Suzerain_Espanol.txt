@@ -1,0 +1,24 @@
+SUZERAIN EN ESPAÑOL - v1.0
+Traducción hecha con inteligencia artificial
+
+Sordland, Rizia y The Neutral Lens, ahora en español: cada conversación, noticia, decreto, informe,
+entrada del códex y menú, para que vivas las tres historias en tu idioma.
+
+Gran parte del contenido lo tradujo Claude Haiku 5.5. Claude Opus 5.5 se encargó de la revisión,
+de unificar la terminología y del empaquetado.
+
+No se modifica ningún archivo del juego: la traducción se aplica mientras el juego carga, así que
+las actualizaciones no la borran y tus partidas guardadas quedan intactas.
+
+INSTALAR
+1. En Steam: clic derecho en Suzerain > Administrar > Ver archivos locales.
+2. Descomprime este zip en esa carpeta (la que tiene Suzerain.exe).
+3. Abre el juego. La primera vez tarda 1-2 minutos más y necesita internet; después arranca normal.
+
+VOLVER AL INGLÉS
+Borra el archivo winhttp.dll de la carpeta del juego.
+
+Si una actualización del juego cambia algún texto, ese texto se verá en inglés hasta la próxima versión
+de la traducción.
+
+Incluye BepInEx (LGPL-2.1) y XUnity.AutoTranslator (MIT).

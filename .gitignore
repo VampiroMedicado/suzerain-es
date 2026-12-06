@@ -1,0 +1,22 @@
+# Original English game text: regenerate from your own copy with `python extract_all.py`
+corpus.json
+extra_en.json
+extra_ptr.json
+ui_en.json
+original_en.bundle
+*.bundle
+
+# Generated
+translation_es_final.json
+out/
+mod/
+plugin/bin/
+plugin/obj/
+tools/game.png
+tools/literals.json
+__pycache__/
+*.pyc
+
+# Third-party binaries (see README) and local archive
+third_party/*.zip
+archive/

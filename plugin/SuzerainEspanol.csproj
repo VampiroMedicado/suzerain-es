@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Plugin de BepInEx 6 (IL2CPP, corre en el .NET 6 que trae BepInEx en la carpeta dotnet del juego).
+       Se compila contra los ensamblados del propio juego: hace falta haber abierto el juego una vez con
+       BepInEx (genera BepInEx/interop). Ruta del juego: propiedad Juego (por defecto, la carpeta padre). -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>SuzerainEspanol</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <NoWarn>CA1416</NoWarn>
+    <Juego Condition="'$(Juego)' == ''">$(MSBuildProjectDirectory)\..\..</Juego>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Juego)\dotnet\System.Private.CoreLib.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Runtime.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Collections.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Linq.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.IO.Compression.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Text.Json.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Text.Encodings.Web.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Text.RegularExpressions.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Security.Cryptography.Algorithms.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Security.Cryptography.Primitives.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\System.Memory.dll" Private="false" />
+    <Reference Include="$(Juego)\dotnet\netstandard.dll" Private="false" />
+    <Reference Include="$(Juego)\BepInEx\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(Juego)\BepInEx\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(Juego)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(Juego)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(Juego)\BepInEx\interop\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(Juego)\BepInEx\interop\Assembly-CSharp.dll" Private="false" />
+  </ItemGroup>
+</Project>
