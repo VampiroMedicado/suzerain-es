@@ -20,7 +20,7 @@ namespace SuzerainEspanol
     [BepInPlugin("ar.fans.suzerain.espanol", "Suzerain en español", Version)]
     public class Plugin : BasePlugin
     {
-        public const string Version = "1.0.1";
+        public const string Version = "1.0.2";
         internal static ManualLogSource L;
         internal static Translator Tr;
 
@@ -118,13 +118,30 @@ namespace SuzerainEspanol
         static readonly System.Text.RegularExpressions.Regex Etiquetas = new("<[^>]*>");
         static readonly System.Text.RegularExpressions.Regex PalabraYou = new(@"\b(?:You|YOU)\b");
 
+        // Personajes sin nombre propio (CharacterData.CharacterName). Se traducen solo en pantalla: en los datos
+        // el nombre puede servir de clave interna.
+        static readonly Dictionary<string, string> Genericos = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Reporter"] = "Reportera", ["Waiter"] = "Mesero", ["Policeman"] = "Policía",
+            ["Man"] = "Hombre", ["Man's Voice"] = "Voz de hombre", ["Masked Man"] = "Hombre enmascarado",
+            ["Boy"] = "Niño", ["Girl"] = "Niña", ["Moderator"] = "Moderadora", ["Archpriest"] = "Arcipreste",
+            ["Principal"] = "Director",
+        };
+
         [HarmonyPostfix, HarmonyPatch(typeof(TemplateConversationText), nameof(TemplateConversationText.GetFormattedSpeakerName))]
         static void NombreHablante(ref string __result)
         {
             if (string.IsNullOrEmpty(__result)) return;
             var visible = Etiquetas.Replace(__result, "").Trim().TrimEnd(':').Trim();
-            if (visible != "You" && visible != "YOU") return;
-            __result = PalabraYou.Replace(__result, m => m.Value == "YOU" ? "TÚ" : "Tú");
+            if (visible == "You" || visible == "YOU")
+            {
+                __result = PalabraYou.Replace(__result, m => m.Value == "YOU" ? "TÚ" : "Tú");
+                return;
+            }
+            if (!Genericos.TryGetValue(visible, out var es)) return;
+            if (visible == visible.ToUpperInvariant()) es = es.ToUpperInvariant();
+            var i = __result.IndexOf(visible, StringComparison.Ordinal);
+            if (i >= 0) __result = __result.Substring(0, i) + es + __result.Substring(i + visible.Length);
         }
     }
 }

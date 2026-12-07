@@ -106,6 +106,7 @@ def main():
         es = ENCABEZADOS.get(src) or c.most_common(1)[0][0]
         a, _, b = es.partition("|")
         b = MESES.get(src.partition("|")[2], b)  # "1961|May" -> "1961|Mayo"
+        b = b.replace("Antel Rock Prison", "Prisión de Antel Rock")  # "1958|Antel Rock Prison"
         mapa[src] = f"{a}|{b}"
     for src in ENCABEZADOS:
         mapa.setdefault(src, ENCABEZADOS[src])
@@ -131,6 +132,11 @@ def main():
             if v != t[f]:
                 t[f] = v
                 cambios["comillas"] += 1
+        # Menú que quedó en inglés: si en el original es idéntico al texto y el texto sí se tradujo, se copia.
+        if (m.strip() and m.strip() == l["text"].strip() and t["menu"].strip().strip('"') == m.strip().strip('"')
+                and t["text"].strip() and t["text"].strip() != l["text"].strip()):
+            t["menu"] = m[:len(m) - len(m.lstrip())] + t["text"].strip() + m[len(m.rstrip()):]
+            cambios["menú en inglés"] += 1
         if k in MANUAL:
             t.update(MANUAL[k])
             cambios["manual"] += 1

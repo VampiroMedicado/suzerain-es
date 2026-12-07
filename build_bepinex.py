@@ -84,6 +84,8 @@ UI = {
     "You must delete some saves before you can save again.": "Debes borrar algunas partidas guardadas antes de volver a guardar.",
     "You must enter a name.": "Debes escribir un nombre.",
     "You have already signed this decree.": "Ya firmaste este decreto.",
+    "Ready for your signature.": "Listo para tu firma.",
+    "Decree Available": "Decreto disponible",
     "You still have moves left. Do you want to end the turn?": "Todavía te quedan movimientos. ¿Quieres terminar el turno?",
     "Select one of the following options:": "Elige una de estas opciones:",
     "Select one or none of the following options:": "Elige una de estas opciones o ninguna:",

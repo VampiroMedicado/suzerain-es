@@ -69,7 +69,9 @@ def main():
             extra.append([f, iid, ptr, es])
 
     # Palabras clave del códex: se agregan variantes en español que aparecen en el texto traducido.
-    es_text = "\n".join(v["text"] for v in tr["dialogos"].values()) + "\n" + "\n".join(textos.values())
+    import terminology  # las palabras clave se comparan con el texto ya unificado
+    es_text = terminology.aplicar("\n".join(v["text"] for v in tr["dialogos"].values()) + "\n"
+                                  + "\n".join(textos.values()))
     # Cargo + nombre ("President Rayne" -> "presidente Rayne"/"presidenta Rayne"): todas las formas,
     # en minúscula y mayúscula; solo quedan las que aparecen en el texto traducido.
     pref = [("Vice President ", "vicepresidente", "vicepresidenta"), ("President ", "presidente", "presidenta"),
@@ -167,7 +169,7 @@ def main():
                 cand.append(codex_title[k[4:]])
         nuevos = []
         for c in cand:
-            c = c.strip()
+            c = terminology.aplicar(c.strip())
             if c and c not in kws and c not in nuevos and aparece(c):
                 nuevos.append(c)
         if nuevos:

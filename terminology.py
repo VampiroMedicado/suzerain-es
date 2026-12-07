@@ -110,6 +110,12 @@ _R = [
     (r"morel(?:l?i)?ano", "morellano"),
     (r"morelanos", "morellanos"),
     (r"golconditas", "golcondistas"),
+    (r"[Aa]rzobispos", "arciprestes"),       # el original siempre dice Archpriest
+    (r"Arzobispo", "Arcipreste"),
+    (r"arzobispo", "arcipreste"),
+    (r"Día de la Descensión", "Día del Descenso"),
+    (r"Festividad del Descenso", "Día del Descenso"),
+    (r"de la Descensión", "del Descenso"),
     (r"Imperio [Rr]ezenid", "Imperio rezénida"),
     (r"Imperio Markiano", "Imperio markiano"),
     (r"[Mm]alenyevist", "malenyevista"),

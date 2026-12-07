@@ -8,6 +8,36 @@ Fórmulas ceremoniales que se dejan con "vosotros" a propósito: "os proclamo so
 """
 
 DIALOGOS = {
+    # "Gentlemen's Club" quedó en inglés
+    "0x0100003100004CBD": {"text": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\"", "menu": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\""},  # man of substance
+    "0x010000310000408A": {"text": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\"", "menu": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\""},  # man of substance
+    "0x01000031000043D3": {"text": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\"", "menu": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\""},  # man of substance
+    "0x0100003100005596": {"text": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\"", "menu": "\"Me importa el fondo, no la forma, Lucian. La imagen no significa nada para mí.\""},  # man of substance
+    "0x010000060007B25B": {"text": "\"Muy bien. Aceptemos su oferta.\"", "menu": "\"Muy bien. Aceptemos su oferta.\""},  # Accept their offer (orden a Wisci)
+    "0x010000170000144C": {"text": "\"Yo era su única hija, ¿sabe? Mi nacimiento la dejó médicamente incapaz de volver a concebir.\""},  # Giving birth to me left her...
+    "0x010000020000017A": {"text": "\"Creía que esto era un club de *caballeros*.\"",
+                           "menu": "\"Creía que esto era un club de *caballeros*.\""},
+    "0x6D0638CDD5BCC2A2": {"text": "Renata se había comprado un vestido exquisito. Al mirarla, descubrí que mi productora "
+                                   "se había transformado en una *dama* que parecía capaz de medirse con Dara-Kiri."},
+    "0x010000C80001EAAB": {"text": "\"Vi tu programa. Hizo honor a su nombre: fue de verdad *neutral*.\""},
+    # Opciones de menú (versión corta del texto) que quedaron en inglés
+    "0x010000E8000010CA": {"menu": "No dije nada."},
+    "0x010000E8000010FC": {"menu": "No dije nada."},
+    "0x0100000E00005E88": {"menu": "No decir nada."},
+    "0x010000C800033166": {"menu": "Obligarte a pasar a otro tema."},
+    "0x010000C800033151": {"menu": "Intentar mantener la profesionalidad."},
+    "0x010000C800032CFA": {"menu": "\"Usted admitió en una ocasión que entró en política para evitar las acusaciones de "
+                                   "corrupción mientras sus negocios estaban bajo investigación. ¿Se arrepiente de "
+                                   "esa declaración ahora que ocupa el cargo?\" [Fuera del guion]"},
+    "0x0100000000094E52": {"menu": "\"Detendré las reformas en breve.\" [Seguir adelante con el trato]"},
+    "0x0100000000094E5A": {"menu": "\"No puedo prometerle eso, señor Hawker. No tenemos ningún trato.\" "
+                                   "[Seguir con las reformas]"},
+    "0x010000040000CE5F": {"menu": "\"Quizás no deberíamos convertir a la Corte Suprema en nuestra enemiga todavía.\""},
+    "0x010000EC0000DEC4": {"menu": "Este era el momento: el tipo de historia que hacía que todo lo demás valiera la pena."},
+    "0x010000EC0000DED5": {"menu": "No tenía idea de adónde llevaría esta investigación, pero ya no pensaba echarme atrás."},
+    "0x010000EC0000DECA": {"menu": "No lograba sacudirme la sensación de que cuanto más profundo llegáramos, "
+                                   "menos control tendríamos."},
+    "0x010000EC0000DED0": {"menu": "Si creían que podían enterrar esto, se equivocaban."},
     # --- Revisión de líneas difíciles ---
     "0x0100003100001FB8": {"text": "\"Ya basta, Kesaro.\""},
     "0x8407FC384282936F": {"text": "Le dijiste que sí."},
